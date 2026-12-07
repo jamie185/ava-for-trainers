@@ -621,6 +621,16 @@ $('#lightClose').addEventListener('click', unwatch);
 light.addEventListener('click', e => { if (e.target === light) unwatch(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !light.hidden) unwatch(); });
 $('#lightCopy').addEventListener('click', () => copy(lightKey, $('#lightCopy')));
+/* a clip that fails to load (a hosting blip: one 503 in the 7 Dec stress test) gets one quiet retry */
+function retryOnce(v, isOpen) {
+  v.addEventListener('error', () => {
+    const src = v.getAttribute('src'); if (!src || v.dataset.retried === src) return;
+    v.dataset.retried = src;
+    setTimeout(() => { if (v.getAttribute('src') !== src || !isOpen()) return; v.src = src.split('?')[0] + '?r=1'; v.load(); const p = v.play(); if (p && p.catch) p.catch(() => {}); }, 700);
+  });
+}
+retryOnce(lv, () => !light.hidden);
+retryOnce($('#heroVid'), () => true);
 /* start fetching the clip the moment a finger lands on a line, before the tap completes */
 /* a tap belongs to the line the finger landed on, even if the list slid a little before it lifted */
 let down = null;
