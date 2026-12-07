@@ -311,6 +311,7 @@ html.aa-lock,html.aa-lock body{overflow:hidden}
 @media (max-width:1000px){.aa-hero .orb{opacity:.16}}
 @media (prefers-reduced-motion:reduce){.aa-b:active,.aa-row.has:active{transform:none}}
 @media (prefers-color-scheme: light){.aa-hero .tag{color:#5444CC!important}}
+.aa-toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}
 
 </style>
 </head>
@@ -633,7 +634,7 @@ let tt = 0;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2200); }
 function copy(key, btn) {
   const text = words(ALL[key].say);
-  const done = () => { toast('Copied. Paste it into Ava and change the name.'); if (btn && btn.classList.contains('aa-b')) { btn.classList.add('done'); btn.innerHTML = ic('check'); setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = ic('clip'); }, 1600); } };
+  const done = () => { toast('Copied. Paste it into Ava.'); if (btn && btn.classList.contains('aa-b')) { btn.classList.add('done'); btn.innerHTML = ic('check'); setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = ic('clip'); }, 1600); } };
   const old = () => { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(ta); ta.focus({preventScroll: true}); ta.select(); try { ta.setSelectionRange(0, text.length); } catch (e) {} let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); if (ok) done(); else toast(text); };
   try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, old); else old(); } catch (e) { old(); }
 }
